@@ -59,7 +59,7 @@ jobs:
         run: |
           cd backend
           pip install -r requirements.txt
-          pip install pytest pytest-asyncio httpx
+          pip install pytest pytest-asyncio httpx aiosqlite
 
       - name: Run backend tests
         run: |
