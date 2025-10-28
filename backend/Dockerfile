@@ -18,10 +18,6 @@ RUN pip install --upgrade pip \
 FROM python:3.11-slim
 WORKDIR /app
 
-# Install Graphviz system binary (needed for architecture diagrams)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    graphviz fonts-dejavu \
- && rm -rf /var/lib/apt/lists/*
 
 # Copy installed dependencies
 COPY --from=builder /install /usr/local
