@@ -1,4 +1,4 @@
-# app/utils/export.py
+# backend/app/utils/export.py
 from __future__ import annotations
 import io, json
 from datetime import datetime, timezone, timedelta
@@ -6,7 +6,7 @@ from textwrap import wrap
 from typing import Any, Dict
 from reportlab.platypus import Image as RLImage
 import xlsxwriter
-from app.utils import azure_blob
+from app.utils import local_storage as azure_blob 
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import cm
 from reportlab.lib import colors

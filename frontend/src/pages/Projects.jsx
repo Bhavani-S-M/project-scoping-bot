@@ -1,10 +1,20 @@
+//frontend/src/pages/Project.jsx
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import ProjectForm from "../components/ProjectForm";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import ProjectForm from "../components/ProjectForm";
+import { useProjects } from "../contexts/ProjectContext";
 
 export default function Projects() {
   const navigate = useNavigate();
+  const { fetchProjects, projects, loading, error } = useProjects();
+
+  // ✅ Fetch projects once when this page mounts
+  useEffect(() => {
+    fetchProjects();
+    // Empty dependency ensures it runs only once
+  }, []);
 
   const handleCreate = (response) => {
     const { projectId, scope, redirectUrl, previews } = response || {};
@@ -36,6 +46,10 @@ export default function Projects() {
       <div className="bg-white dark:bg-dark-surface p-6 rounded-xl shadow-md border border-gray-200 dark:border-dark-muted">
         <ProjectForm onSubmit={handleCreate} />
       </div>
+
+      {/* ✅ Optional: simple status for debugging */}
+      {loading && <p className="text-center text-gray-500">Loading projects...</p>}
+      {error && <p className="text-center text-red-500">{error}</p>}
 
       <ToastContainer />
     </div>

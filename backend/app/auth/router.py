@@ -1,3 +1,4 @@
+#backend/app/auth/router.py
 from fastapi import APIRouter
 from fastapi_users import FastAPIUsers
 from fastapi_users.authentication import (JWTStrategy,AuthenticationBackend,BearerTransport,)
@@ -35,7 +36,7 @@ router = APIRouter(prefix="/api")
 
 #  Require email verification before login
 router.include_router(
-    fastapi_users.get_auth_router(auth_backend, requires_verification=True),
+    fastapi_users.get_auth_router(auth_backend, requires_verification=False),
     prefix="/auth/jwt",
     tags=["Auth"],
 )

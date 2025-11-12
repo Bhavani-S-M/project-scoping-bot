@@ -1,3 +1,4 @@
+#backend/app/auth/manager.py
 import uuid
 import logging
 from fastapi import Depends, Request, HTTPException

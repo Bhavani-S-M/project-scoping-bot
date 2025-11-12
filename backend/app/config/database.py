@@ -1,4 +1,5 @@
 # Database setup using SQLAlchemy (async only).
+#backend/app/config/database.py
 from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker, declarative_base

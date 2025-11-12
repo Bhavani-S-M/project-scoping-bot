@@ -1,3 +1,4 @@
+#backend/app/auth/db.py
 # Database adapter for FastAPI Users.
 from fastapi import Depends
 from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase

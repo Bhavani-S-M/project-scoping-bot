@@ -1,3 +1,5 @@
+#backend/requirements.txt
+# --- Core Framework ---
 # --- Core Framework ---
 fastapi==0.116.1
 uvicorn[standard]==0.35.0
@@ -17,14 +19,12 @@ sqlalchemy==2.0.43
 asyncpg==0.30.0
 alembic==1.16.5
 
-# --- Azure SDKs ---
-azure-core==1.35.0
-azure-common==1.1.28
-azure-storage-blob==12.26.0
-azure-search-documents==11.5.3
+# --- Local Vector DB & Embeddings ---
+chromadb==0.5.23
+requests==2.32.5
 
-# --- AI & LLM ---
-openai==1.105.0
+# --- AI & LLM (Gemini) ---
+google-generativeai==0.8.3
 tiktoken==0.11.0
 
 # --- File & Document Processing ---
@@ -40,10 +40,8 @@ graphviz==0.21
 pytz==2025.2
 
 # --- Utilities ---
-requests==2.32.5
 regex==2025.9.18
 python-dateutil==2.9.0.post0
 PyYAML==6.0.2
 aiohttp==3.12.15
-
-
+openai>=1.12.0

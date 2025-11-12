@@ -1,3 +1,4 @@
+#backend/app/utils/emails.py
 # Email utilities: send OTPs, password reset links, and verification links.
 import os, smtplib
 from email.mime.text import MIMEText

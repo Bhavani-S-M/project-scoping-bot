@@ -1,3 +1,4 @@
+//frontend/src/contexts/AuthContext.jsx
 import { createContext, useState, useEffect, useContext } from "react";
 import authApi from "../api/authApi";
 
